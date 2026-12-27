@@ -1,5 +1,5 @@
 import { T, windEnglish, sentence, isMethod, isCode } from './words.js';
-import { WALK } from './walk.js';
+import { WALK, NOTES } from './walk.js';
 import { makeWind } from './wind.js';
 import { tour, isDesk, isDeath } from './tour.js';
 
@@ -255,6 +255,7 @@ async function loadDay(key) {
     if (e.d != null) { const a = (e.d + 180) * Math.PI / 180; s.dx = Math.sin(a); s.dy = -Math.cos(a); }
     return s;
   });
+  for (const s of list) { const n = NOTES[`${key} ${s.e.y} ${s.e.n}`]; if (n) s.note = n; }
   if (WALK[key]) stops = WALK[key].map(w => { const s = list.find(s => s.e.y === w.y && s.e.n === w.n); if (s) Object.assign(s, { note: w.note, see: w.see, snd: w.snd, lead: w.lead, route: w.route }); return s; }).filter(Boolean);
   else {
     stops = tour(rows).map(i => list[i]);

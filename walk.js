@@ -31,3 +31,11 @@ export const WALK = {
     { y: 1853, n: 'ESTAFETTE', note: ['This is the last year with a December 27 in these logbooks.'] },
   ],
 };
+
+// Notes for single entries on other days: 'MM-DD year SHIP'
+const STORM = 'This was the Great Hurricane of 1780, the deadliest Atlantic hurricane on record. It killed an estimated 22,000 people.';
+export const NOTES = {
+  '10-14 1780 AJAX': [STORM, 'The Ajax met it three days earlier, with “hard gales” and “the sea running very high.” A jury mast or yard is a spare one, put up in place of one that broke.'],
+  '10-15 1780 AJAX': [STORM, 'The Ajax had met it four days earlier.'],
+  '10-13 1780 AMAZON': [STORM], '10-14 1780 AMAZON': [STORM, 'The next day the Amazon reached Antigua.'], '10-15 1780 AMAZON': [STORM],
+};
