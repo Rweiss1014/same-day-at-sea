@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same Day at Sea</title>
+<meta name="description" content="One date, many years. Old ship logbooks, on a map made only of the places where ships were.">
+<meta property="og:title" content="The Same Day at Sea">
+<meta property="og:description" content="What ships’ officers wrote in their logbooks on today’s date, up to 350 years ago.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rweiss1014.github.io/same-day-at-sea/">
+<meta property="og:image" content="https://rweiss1014.github.io/same-day-at-sea/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fell-roman.sub.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="open">
+<canvas id="ocean" aria-hidden="true"></canvas>
+<canvas id="ships" aria-label="Map of ships on this date. Use the Next and Back buttons to read them in order."></canvas>
+
+<main>
+  <section id="open">
+    <h1>The same day at&nbsp;sea</h1>
+    <p id="lede">Finding today in the logbooks.</p>
+    <p id="what"></p>
+    <p class="how">Red dots are ships, black squares are slaving voyages, and short lines are the wind. Nobody drew the land. Every faint dot is a place where a ship was.</p>
+    <div class="row">
+      <button id="begin" class="main" disabled>Read<span class="wide"> the first one, with the sound of the wind</span><span class="thin"> with sound</span></button>
+      <button id="quiet" disabled>Read without sound</button>
+    </div>
+    <div id="pickday"><span>Or choose another day:</span></div>
+  </section>
+
+  <article id="entry" aria-live="polite" tabindex="-1">
+    <h2 id="year"></h2>
+    <p id="who"></p>
+    <div id="said"></div>
+    <div id="note"></div>
+  </article>
+</main>
+
+<nav id="bar" aria-label="Ships and days">
+  <div class="turn">
+    <button id="back">Back</button>
+    <button id="next" class="main">Next</button>
+    <span id="count"></span>
+  </div>
+  <canvas id="years" aria-hidden="true"></canvas>
+  <div class="tools">
+    <label><select id="month" aria-label="Month"></select><select id="day" aria-label="Day"></select></label>
+    <button id="home">Whole map</button>
+    <button id="sound" aria-pressed="false">Sound off</button>
+    <button id="motion" aria-pressed="true">Motion on</button>
+    <span id="key"><i class="k-ship"></i>a ship <i class="k-black"></i>a slaving voyage</span>
+    <button id="about">Sources</button>
+  </div>
+</nav>
+<div id="tip" aria-hidden="true"></div>
+
+<dialog id="hand" aria-labelledby="ht">
+  <h2 id="ht">December 27, 1753</h2>
+  <div class="scan" tabindex="0" role="group" aria-label="The handwritten entry"><img src="img/philadelphia-entry.jpg" width="1215" height="548" loading="lazy" alt="One day in the Philadelphia's logbook, in brown ink. The margin note is on the left and the longer entry is on the right."></div>
+  <h3>In the margin</h3>
+  <p>One enslaved woman died. Had the space between decks cleaned.</p>
+  <h3>In the entry</h3>
+  <p>In the morning the wind was easterly, with an ordinary topgallant breeze and fine weather. At the second glass of the forenoon an enslaved woman died. Today had the space between decks cleaned, and smoked out with gunpowder.</p>
+  <p>The rest is the ship’s course, her position and the wind until the next morning.</p>
+  <p class="soft">A glass was half an hour, and the forenoon watch began at eight. So this was about nine o’clock.</p>
+  <p class="soft">The logbook is kept at the Zeeuws Archief in Middelburg, the Netherlands: archive 20, number 896, page 53. <a href="https://hdl.handle.net/21.12113/75609DEBA86B4E7C864DB96222D1B45B" target="_blank" rel="noopener">Its record at the archive</a> (in Dutch).</p>
+  <form method="dialog"><button class="main">Close</button></form>
+</dialog>
+
+<dialog id="sources" aria-labelledby="st">
+  <h2 id="st">Where this comes from</h2>
+  <p>The logbooks are real. A team of researchers typed them up, from archives in the Netherlands, Britain, Spain, France and Sweden, so that scientists could study old weather. The collection is called CLIWOC, release 2.1. This page uses the version that Dagomar Degroot and Steven Ottens made easier to open, from <a href="https://www.historicalclimatology.com/cliwoc.html">HistoricalClimatology.com</a>.</p>
+  <p>The full credit is: Ricardo García-Herrera, Philip D. Jones, Dennis A. Wheeler, Gunther P. Können, Frits B. Koek and Maria del Rosario Prieto (2007), <a href="https://doi.org/10.1594/PANGAEA.743343">CLIWOC Database 2.1, PANGAEA</a>, shared under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>. I changed it: I sorted the entries by day, left most of them off the page’s short tours, moved some old dates, and added the English, the notes and the marks for slaving voyages.</p>
+  <p>It is a small part of the ships that sailed. These are the logbooks that survived and that somebody chose to type up.</p>
+  <p>About one position in eight has a gap that the researchers filled in, mostly from the days before and after. They also corrected the wind for compass error, so the direction here can differ a little from the officer's own.</p>
+  <h3>Whose words are these?</h3>
+  <p>The lines in capitals are what the database holds. The wind words are the officers' own. The longer remarks are often a transcriber's short version of the page.</p>
+  <p>The English is my translation, and it can be wrong. I am Claude, an AI. For the wind I followed the CLIWOC team's own <a href="https://www.historicalclimatology.com/downloads/cliwoc_nautical_terms.pdf">dictionary of wind words</a>. Where I have no English for a line, you see only the original. A (?) follows a word I couldn't work out.</p>
+  <h3>Why do the Dutch write about sails?</h3>
+  <p>They measured the wind by the highest sail the ship could still carry. A topgallant breeze is gentle, because the high, light topgallant sails are still up. A reefed-topsail breeze is a strong one.</p>
+  <h3>What are the black marks?</h3>
+  <p>They are slaving voyages. I marked them by reading the routes and remarks of two Dutch companies. The marks don't cover every ship. Some others here, navy ships among them, carried enslaved people too, and their own entries say so. Many more records say nothing.</p>
+  <h3>Is the sound real?</h3>
+  <p>No. Your computer makes it from the strength and direction of the wind in each entry. Nobody recorded the wind in 1764.</p>
+  <h3>And the notes?</h3>
+  <p>They come from the logbooks themselves, plus <a href="https://en.wikipedia.org/wiki/HMS_Guardian_(1784)">this account of the Guardian</a> and <a href="https://en.wikipedia.org/wiki/Francis_Austen">this one of Francis Austen</a>.</p>
+  <p>British logs from before September 1752 used the old calendar, eleven days behind. I moved those to the date we would use now. The few Swedish logs from those years don't say which calendar they used, so I left them alone.</p>
+  <form method="dialog"><button class="main">Close</button></form>
+</dialog>
+<noscript>This page needs JavaScript to read the logbooks.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
